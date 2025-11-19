@@ -18,11 +18,6 @@ class Creature:
     def __str__(self):
         return f"{self.name} (HP: {self.hp})"
 
-# ===============================
-<<<<<<< HEAD
-# FlyingCreature Branch
-# ===============================
-
 class FlyingCreature(Creature):
     def __init__(self, name, hp, attack_power,altitude = 0):
         super().__init__(self, name, hp, attack_power)
@@ -51,10 +46,6 @@ class FlyingCreature(Creature):
         if target.hp < 0:
             target.hp = 0
 
-=======
-# SwimmingCreature Branch
-# ===============================
-
 class SwimmingCreature(Creature):
     def __init__(self,name, hp, attack_power, depth=0):
         super().__init__(name, hp,attack_power)
@@ -78,8 +69,6 @@ class SwimmingCreature(Creature):
         print(f"Practice Dummy HP is now {target.hp}")
         if target.hp < 0:
             target.hp =0
-        
->>>>>>> swimming_creature
 if __name__ == "__main__":
     print("=== Creature Class Tests ===\n")
 
