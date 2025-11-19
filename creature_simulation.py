@@ -19,6 +19,7 @@ class Creature:
         return f"{self.name} (HP: {self.hp})"
 
 # ===============================
+<<<<<<< HEAD
 # FlyingCreature Branch
 # ===============================
 
@@ -50,6 +51,35 @@ class FlyingCreature(Creature):
         if target.hp < 0:
             target.hp = 0
 
+=======
+# SwimmingCreature Branch
+# ===============================
+
+class SwimmingCreature(Creature):
+    def __init__(self,name, hp, attack_power, depth=0):
+        super().__init__(name, hp,attack_power)
+        self.depth = depth
+    
+    def dive_to(self,new_depth):
+        if new_depth < 0:
+            print(f"{self.name} cannot dive to a negative depth.")
+            return
+
+        self.depth = new_depth
+        print(f"{self.name} dives to depth {self.depth} meters.")
+        
+    def attack(self, target):
+        if not self.is_alive():
+            print(f"{self.name} cannot attack because it is defeated.")
+            return
+        print(f"{self.name} attacks from underwater at depth {self.depth}!")
+        print(f"It splashes {target.name} for {self.attack_power} damage!")
+        target.hp -= self.attack_power
+        print(f"Practice Dummy HP is now {target.hp}")
+        if target.hp < 0:
+            target.hp =0
+        
+>>>>>>> swimming_creature
 if __name__ == "__main__":
     print("=== Creature Class Tests ===\n")
 
@@ -101,6 +131,7 @@ if __name__ == "__main__":
     print("=== Tests Completed ===")
     print()
 
+<<<<<<< HEAD
     print("=== FlyingCreature Tests ===\n")
     hawk = FlyingCreature("Sky Hawk", 50, 8)
     hawk.fly_to(120)
@@ -113,3 +144,15 @@ if __name__ == "__main__":
     print()
     print("=== Tests Completed ===")
     print()
+=======
+    print("=== SwimmingCreature Tests ===\n")
+    serpent = SwimmingCreature("Aqua Serpent", 60, 7)
+    serpent.dive_to(30)
+    print(f"Depth should be 30 → Actual: {serpent.depth}")
+
+    dummy = Creature("Practice Dummy", 40, 0)
+    serpent.attack(dummy)
+    print(f"Dummy HP should be 33 → Actual: {dummy.hp}")
+    print()
+    print("=== Tests Completed ===")
+>>>>>>> swimming_creature
