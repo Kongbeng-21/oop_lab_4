@@ -20,7 +20,7 @@ class Creature:
 
 class FlyingCreature(Creature):
     def __init__(self, name, hp, attack_power,altitude = 0):
-        super().__init__(self, name, hp, attack_power)
+        super().__init__(name, hp, attack_power)
         self.altitude = altitude
         
     def fly_to(self,new_altitude):
@@ -69,6 +69,32 @@ class SwimmingCreature(Creature):
         print(f"Practice Dummy HP is now {target.hp}")
         if target.hp < 0:
             target.hp =0
+
+class FireCreature(Creature):
+    def __init__(self,name, hp, attack_power,fire_level=0):
+        super().__init__(name, hp, attack_power)
+        self.fire_level = self._validate_fire_level(fire_level)
+        
+    def _validate_fire_level(self,level):
+        return max(0,min(100,level))
+    
+    def emit_fire(self,new_fire_level):
+        self.fire_level = self._validate_fire_level(new_fire_level)
+        print(f"{self.name} adjusts its internal heat. Fire level is now {self.fire_level}.")
+        
+    def attack(self,target):
+        if not self.is_alive():
+            print(f"{self.name} cannot attack because it is defeated.")
+            return
+            
+        fire_bonus = int(self.fire_level / 10) 
+        total_damage = self.attack_power + fire_bonus
+        print(f"{self.name} unleashes a fiery attack on {target.name}!")
+        print(f"(Base: {self.attack_power} + Fire Bonus: {fire_bonus}) Total Damage: {total_damage}!")
+        target.hp -= total_damage
+        if target.hp < 0:
+            target.hp = 0
+        
 if __name__ == "__main__":
     print("=== Creature Class Tests ===\n")
 
@@ -120,7 +146,6 @@ if __name__ == "__main__":
     print("=== Tests Completed ===")
     print()
 
-<<<<<<< HEAD
     print("=== FlyingCreature Tests ===\n")
     hawk = FlyingCreature("Sky Hawk", 50, 8)
     hawk.fly_to(120)
@@ -133,7 +158,6 @@ if __name__ == "__main__":
     print()
     print("=== Tests Completed ===")
     print()
-=======
     print("=== SwimmingCreature Tests ===\n")
     serpent = SwimmingCreature("Aqua Serpent", 60, 7)
     serpent.dive_to(30)
@@ -144,4 +168,24 @@ if __name__ == "__main__":
     print(f"Dummy HP should be 33 → Actual: {dummy.hp}")
     print()
     print("=== Tests Completed ===")
->>>>>>> swimming_creature
+    
+    print("=== FireCreature Tests ===\n")
+    
+    # Test 1: Initialization and level adjustment
+    inferno = FireCreature("Inferno", 80, 15, fire_level=50)
+    print(f"Fire Level should be 50 -> Actual: {inferno.fire_level}")
+    
+    # Test level clamping (should clamp to 100)
+    inferno.emit_fire(150)
+    print(f"Fire Level should be 100 -> Actual: {inferno.fire_level}")
+
+    # Test attack logic
+    dummy_fire = Creature("Fire Dummy", 50, 0)
+    # Expected damage: 15 (base) + 10 (fire_level 100/10) = 25
+    # HP should be 50 - 25 = 25
+    inferno.attack(dummy_fire)
+    print(f"Dummy HP should be 25 -> Actual: {dummy_fire.hp}")
+
+    print()
+    print("=== Tests Completed ===")
+
